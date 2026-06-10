@@ -1,0 +1,35 @@
+@use './colors' as *;
+@use '../base/font' as *;
+
+@mixin button-dark() {
+  height: 48px;
+  background-color: primary(primary-500);
+  color: white;
+  border-radius: 8px;
+  border: none;
+  font-family: peyda-medium;
+}
+@mixin button-light() {
+  height: 48px;
+  border: none;
+  background-color: primary(primary-50);
+  color: black-colors(black-500);
+  border-radius: 8px;
+  font-family: peyda-medium;
+}
+
+@mixin th-style() {
+  height: 45px;
+  // width: 370px;
+  background-color: primary(primary-500);
+  color: white;
+  text-align: center;
+  font-family: peyda-regular;
+}
+@mixin td-style() {
+  height: 45px;
+  // width: 370px;
+  color: black-colors(black-500);
+  text-align: center;
+  font-family: peyda-medium;
+}

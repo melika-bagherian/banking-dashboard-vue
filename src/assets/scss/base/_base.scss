@@ -1,0 +1,13 @@
+html,
+body {
+  overscroll-behavior-y: contain;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'peyda-medium';
+  background-color: #ececee;
+}

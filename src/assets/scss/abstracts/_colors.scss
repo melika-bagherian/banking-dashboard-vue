@@ -1,0 +1,33 @@
+$primary-colors: (
+  primary-50: #eceef6,
+  primary-100: #c4c9e2,
+  primary-200: #a8afd3,
+  primary-300: #808bbf,
+  primary-400: #6775b3,
+  primary-500: #4152a0,
+  primary-600: #3b4b92,
+  primary-700: #2e3a72,
+  primary-800: #242d58,
+  primary-900: #1b2243,
+);
+$black-colors: (
+  black-50: #ececee,
+  black-100: #c3c5c9,
+  black-200: #a5a9af,
+  black-300: #7c818a,
+  black-400: #636974,
+  black-500: #3c4351,
+  black-600: #373d4a,
+  black-700: #2b303a,
+  black-800: #21252d,
+  black-900: #191c22,
+);
+$fail-color: #eb482b;
+$success-color: #00bf7a;
+
+@function primary($step) {
+  @return map-get($primary-colors, $step);
+}
+@function black-colors($step) {
+  @return map-get($black-colors, $step);
+}
