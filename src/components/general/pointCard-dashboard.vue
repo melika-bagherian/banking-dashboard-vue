@@ -2,17 +2,13 @@
 import ButtonComponent from '../base/ButtonComponent.vue'
 import circleIcon from '@/components/icons/info-circle.vue'
 import { useUserDeposit } from '@/store/deposit-store'
-import { onMounted, computed } from 'vue'
-import { getDeposits } from '@/services/deposit-api'
+import { computed } from 'vue'
 
 function formatNumber(num) {
   return new Intl.NumberFormat('fa-IR').format(num)
 }
 
 const depositStore = useUserDeposit()
-onMounted(() => {
-  getDeposits()
-})
 const depositData = computed(() => depositStore.deposit[0])
 </script>
 

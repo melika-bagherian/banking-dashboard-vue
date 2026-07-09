@@ -1,4 +1,5 @@
 import api from '../config/api'
+import { users } from '@/mock/database'
 
 function setTokens(token, expire) {
   const date = new Date(Date.now() + expire * 1000)
@@ -26,12 +27,26 @@ export async function logout() {
   }
 }
 
-export async function login(phoneNumber, password) {
-  const { data } = await api.post('/auth/login', { phoneNumber, password })
+// export async function login(phoneNumber, password) {
+//   const { data } = await api.post('/auth/login', { phoneNumber, password })
 
-  const token = data.data.token
-  setTokens(token, data.data.expiresIn)
-  return data
+//   const token = data.data.token
+//   setTokens(token, data.data.expiresIn)
+//   return data
+// }
+
+export async function login(phoneNumber, password) {
+  const user = users.find((user) => user.phoneNumber === phoneNumber && user.password === password)
+
+  if (!user) {
+    throw new Error('شماره موبایل یا رمز عبور اشتباه است')
+  }
+
+  return {
+    data: {
+      user,
+    },
+  }
 }
 
 export function CreateDepositAccount(firstName, lastName, address, postalCode, nationalCardImage) {

@@ -2,16 +2,42 @@ import { useUserDeposit } from '@/store/deposit-store'
 import api from '@/config/api'
 const store = useUserDeposit()
 
+import { useUserStore } from '@/store/data-store'
+
+// export async function getDeposits() {
+//   try {
+//     const response = await api.get('/deposit-account')
+//     store.deposit = response?.data?.data || []
+//     store.meta = response?.data?.meta || null
+//     console.log(store.deposit)
+//     store.accountId = response.data.data[0].accountId
+//     console.log(store.accountId)
+//   } catch (err) {
+//     console.error(err)
+//   } finally {
+//     store.loading = false
+//   }
+// }
+
 export async function getDeposits() {
+  const userStore = useUserStore()
+
+  store.loading = true
+  store.error = null
+
   try {
-    const response = await api.get('/deposit-account')
-    store.deposit = response?.data?.data || []
-    store.meta = response?.data?.meta || null
-    console.log(store.deposit)
-    store.accountId = response.data.data[0].accountId
-    console.log(store.accountId)
+    if (!userStore.currentUser || !userStore.currentUser.account) {
+      store.deposit = []
+      store.accountId = null
+      return
+    }
+
+    store.deposit = [userStore.currentUser.account]
+    store.accountId = userStore.currentUser.account.accountId
+    console.log('Deposit Store:', store.deposit)
   } catch (err) {
     console.error(err)
+    store.error = err
   } finally {
     store.loading = false
   }

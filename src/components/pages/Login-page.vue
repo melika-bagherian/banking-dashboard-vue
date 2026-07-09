@@ -1,46 +1,43 @@
 <script setup>
-// import { login } from '@/services/user'
+import { login } from '@/services/user'
 import { ref } from 'vue'
 import ButtonComponent from '../base/ButtonComponent.vue'
 // import loginBanner from '@/assets/images/banner-login.png'
 // import logoLogin from '@/assets/images/logo-login.png'
+import { useUserStore } from '@/store/data-store'
 import router from '@/router'
 import eyeClose from '@/components/icons/eye-icon.vue'
 import eyeOpen from '@/components/icons/eyeOpen-icon.vue'
-// import { useUserStore } from '@/store/data-store'
 import { toast } from 'vue3-toastify'
 
-// const Store = useUserStore()
+const Store = useUserStore()
 
 const password = ref()
 const phoneNumber = ref()
-// const error = ref('')
+const error = ref('')
 const loading = ref(false)
 
 const showPassword = ref(false)
-// this is use for api calling and check the value
-
-// async function onSubmit() {
-//   loading.value = true
-//   try {
-//     const { data } = await login(phoneNumber.value, password.value)
-//     const userData = data.user
-//     Store.setUserData(userData.firstName, userData.lastName, userData.phoneNumber)
-//     toast.success('خوش امدید')
-//     router.replace({ name: 'dashboard' })
-//   } catch (err) {
-//     error.value = err.data?.message || 'مشکلی در ورود رخ داده است'
-//     toast.error(error.value, {
-//       position: toast.POSITION.TOP_RIGHT,
-//     })
-//     loading.value = false
-//   }
-// }
 
 async function onSubmit() {
   loading.value = true
-  toast.success('خوش امدید')
-  router.replace({ name: 'dashboard' })
+  try {
+    const { data } = await login(phoneNumber.value, password.value)
+    const userData = data.user
+    Store.setUserData(userData.firstName, userData.lastName, userData.phoneNumber)
+    Store.setCurrentUser(userData)
+
+    console.log('Current User:', Store.currentUser)
+
+    toast.success('خوش امدید')
+    router.replace({ name: 'dashboard' })
+  } catch (err) {
+    error.value = err.data?.message || 'مشکلی در ورود رخ داده است'
+    toast.error(error.value, {
+      position: toast.POSITION.TOP_RIGHT,
+    })
+    loading.value = false
+  }
 }
 </script>
 

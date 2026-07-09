@@ -19,6 +19,8 @@ import { useUserTransactions } from '@/store/transaction-store'
 import { storeToRefs } from 'pinia'
 import { getDeposits } from '@/services/deposit-api'
 
+import { watchEffect } from 'vue'
+
 const showMenu = ref(false)
 function toggleMenu() {
   showMenu.value = !showMenu.value
@@ -33,6 +35,9 @@ onMounted(async () => {
 
 const depositData = computed(() => depositStore.deposit[0])
 const hasAccount = computed(() => depositStore.hasAccount)
+watchEffect(() => {
+  console.log('depositData:', depositData.value)
+})
 
 // table
 const transactionStore = useUserTransactions()
@@ -81,12 +86,14 @@ function handlePageChange(newPage) {
             <p>مبلغ قسط</p>
             <p v-if="depositData">
               <span>ریال</span>
-              {{ formatNumber(depositData.upcomingInstalment.amount) }}
+              500
+              <!-- {{ formatNumber(depositData.upcomingInstalment.amount) }} -->
             </p>
           </div>
           <div class="dashboard__cards--body">
             <p>تاریخ سررسید</p>
-            <p v-if="depositData">{{ ConvertToShamsi(depositData.upcomingInstalment.dueDate) }}</p>
+            12/1/1406
+            <!-- <p v-if="depositData">{{ ConvertToShamsi(depositData.upcomingInstalment.dueDate) }}</p> -->
           </div>
         </cardComponent>
       </div>
