@@ -24,7 +24,7 @@ const router = createRouter({
       path: '/dashboard',
       name: 'dashboard',
       meta: { requiresAuth: false },
-      component: () => import('@/components/pages/Dashboard.vue'),
+      component: () => import('@/components/pages/Dashboard-page.vue'),
     },
     {
       path: '/kyc',

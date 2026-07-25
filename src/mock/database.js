@@ -1,8 +1,8 @@
 export const users = [
   {
     id: 1,
-    phoneNumber: '09121234567',
-    password: '123456',
+    phoneNumber: '09123456789',
+    password: 'Test123456',
 
     firstName: 'ملیکا',
     lastName: 'باقریان',

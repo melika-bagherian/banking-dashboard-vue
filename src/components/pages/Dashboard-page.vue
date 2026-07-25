@@ -43,9 +43,6 @@ watchEffect(() => {
 const transactionStore = useUserTransactions()
 const { transactions, loading, totalItems, page, pageSize } = storeToRefs(transactionStore)
 
-// onMounted(() => {
-// })
-
 function handlePageChange(newPage) {
   transactionStore.getTransactions(newPage)
 }
