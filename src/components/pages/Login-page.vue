@@ -26,6 +26,7 @@ async function onSubmit() {
     const userData = data.user
     Store.setUserData(userData.firstName, userData.lastName, userData.phoneNumber)
     Store.setCurrentUser(userData)
+    localStorage.setItem('currentUserId', userData.id)
 
     console.log('Current User:', Store.currentUser)
 

@@ -11,7 +11,6 @@ setActivePinia(pinia)
 
 app.use(pinia)
 app.use(router)
-app.use(createPinia())
 app.use(Vue3Toastify, {
   autoClose: 3000,
 })

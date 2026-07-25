@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
-// import api from '@/config/api'
 import { useUserStore } from '@/store/data-store'
+// import api from '@/config/api'
 
 export const useUserTransactions = defineStore('transaction', {
   state: () => ({
@@ -14,28 +14,6 @@ export const useUserTransactions = defineStore('transaction', {
     // hasAccount : false
   }),
   actions: {
-    // async getTransactions(page, pageSize) {
-    //   this.loading = true
-    //   this.error = null
-    //   try {
-    //     const response = await api.get('/transactions', {
-    //       params: {
-    //         page: page || this.page,
-    //         pageSize: pageSize || this.pageSize,
-    //       },
-    //     })
-    //     this.transactions = response?.data?.data || []
-
-    //     const meta = response?.data?.meta || {}
-    //     this.totalItems = meta.totalItems || 0
-    //     this.page = meta.page || page
-    //     this.pageSize = meta.pageSize || pageSize
-    //   } catch (err) {
-    //     this.error = err.message || err.message || 'failed to fetch transaction'
-    //   } finally {
-    //     this.loading = false
-    //   }
-    // },
     async getTransactions(page, pageSize) {
       this.loading = true
       this.error = null

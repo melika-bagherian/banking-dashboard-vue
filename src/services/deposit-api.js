@@ -1,5 +1,6 @@
 import { useUserDeposit } from '@/store/deposit-store'
 import api from '@/config/api'
+import { users } from '@/mock/database'
 const store = useUserDeposit()
 
 import { useUserStore } from '@/store/data-store'
@@ -21,9 +22,21 @@ import { useUserStore } from '@/store/data-store'
 
 export async function getDeposits() {
   const userStore = useUserStore()
+  const userId = localStorage.getItem('currentUserId')
 
   store.loading = true
   store.error = null
+
+  console.time('restore')
+  if (!userStore.currentUser) {
+    const user = users.find((item) => item.id === Number(userId))
+    if (user) {
+      userStore.setCurrentUser(user)
+      userStore.setUserData(user.firstName, user.lastName, user.phoneNumber)
+    }
+  }
+
+  console.timeEnd('restore')
 
   try {
     if (!userStore.currentUser || !userStore.currentUser.account) {
@@ -31,7 +44,6 @@ export async function getDeposits() {
       store.accountId = null
       return
     }
-
     store.deposit = [userStore.currentUser.account]
     store.accountId = userStore.currentUser.account.accountId
     console.log('Deposit Store:', store.deposit)
