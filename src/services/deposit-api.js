@@ -4,6 +4,8 @@ import { users } from '@/mock/database'
 const store = useUserDeposit()
 
 import { useUserStore } from '@/store/data-store'
+import { ref } from 'vue'
+import { toast } from 'vue3-toastify'
 
 // export async function getDeposits() {
 //   try {
@@ -75,22 +77,85 @@ export async function deleteDeposit() {
 export async function checkPersonalInfo() {
   store.loading = true
   store.error = null
-  const formData = new FormData()
-  formData.append('firstName', store.firstName)
-  formData.append('lastName', store.lastName)
-  formData.append('postalCode', store.postalCode)
-  formData.append('address', store.address)
-  formData.append('nationalCardImage', store.nationalCardImage)
+  // const error = ref('')
+
   try {
-    const response = await api.post('/deposit-account', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
+    const userStore = useUserStore()
+    const user = userStore.currentUser
+
+    if (!user) {
+      throw new Error('کاربر پیدا نشد')
+    }
+
+    if (user.hasAccount) {
+      throw new Error('این کاربر قبلاً حساب دارد')
+    }
+
+    if (store.firstName !== user.firstName || store.lastName !== user.lastName) {
+      throw new Error('نام و نام خانوادگی با اطلاعات حساب مطابقت ندارد')
+    }
+
+    if (!/^\d{10}$/.test(store.postalCode)) {
+      throw new Error('کد پستی باید دقیقاً ۱۰ رقم باشد')
+    }
+
+    const account = generateFakeAccount({
+      postalCode: store.postalCode,
+      address: store.address,
+      nationalCardImage: store.nationalCardImage,
     })
-    console.log('informations send successfully ✅')
-    store.accountId = response.data.data.accountId
-    return response
+
+    user.account = account
+    user.hasAccount = true
+    user.transactions = []
+
+    store.accountId = account.accountId
+    store.deposit = [account]
+
+    return {
+      status: 201,
+      data: {
+        data: account,
+      },
+    }
   } catch (err) {
     console.error(err)
+    store.error = err
+    throw err
   } finally {
     store.loading = false
+  }
+}
+
+function generateFakeAccount({ postalCode, address, nationalCardImage }) {
+  const randomNumber = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min
+
+  const randomDigits = (length) =>
+    Array.from({ length }, () => Math.floor(Math.random() * 10)).join('')
+
+  return {
+    accountId: `ACC-${randomNumber(100000, 999999)}`,
+
+    balance: randomNumber(1000000, 50000000),
+
+    cardNumber: randomDigits(16),
+
+    shebaNumber: `IR${randomDigits(24)}`,
+
+    postalCode,
+
+    address,
+
+    nationalCardImage,
+
+    upcomingInstalment: {
+      amount: randomNumber(500000, 5000000),
+      dueDate: '2025-08-15',
+    },
+
+    score: {
+      amount: randomNumber(500, 1000),
+      paymentPeriod: randomNumber(6, 24),
+    },
   }
 }
