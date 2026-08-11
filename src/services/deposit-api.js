@@ -4,8 +4,6 @@ import { users } from '@/mock/database'
 const store = useUserDeposit()
 
 import { useUserStore } from '@/store/data-store'
-import { ref } from 'vue'
-import { toast } from 'vue3-toastify'
 
 // export async function getDeposits() {
 //   try {
@@ -107,7 +105,7 @@ export async function checkPersonalInfo() {
 
     user.account = account
     user.hasAccount = true
-    user.transactions = []
+    user.transactions = generateFakeTransactions()
 
     store.accountId = account.accountId
     store.deposit = [account]
@@ -158,4 +156,40 @@ function generateFakeAccount({ postalCode, address, nationalCardImage }) {
       paymentPeriod: randomNumber(6, 24),
     },
   }
+}
+
+function generateFakeTransactions() {
+  const titles = {
+    deposit: ['Salary', 'Transfer', 'Deposit', 'Refund'],
+    withdraw: ['Netflix', 'Shopping', 'Bill Payment', 'Online Purchase'],
+  }
+
+  const transactions = []
+  const transactionCount = Math.floor(Math.random() * 4) + 5
+
+  for (let i = 1; i <= transactionCount; i++) {
+    const type = Math.random() < 0.5 ? 'deposit' : 'withdraw'
+
+    const titleList = titles[type]
+    const title = titleList[Math.floor(Math.random() * titleList.length)]
+
+    transactions.push({
+      id: i,
+      title,
+      type,
+      amount: Math.floor(Math.random() * 100) * 50000 + 50000,
+      date: generateRandomDate(),
+    })
+  }
+
+  return transactions
+}
+
+function generateRandomDate() {
+  const start = new Date(2025, 6, 1)
+  const end = new Date()
+
+  const randomTime = start.getTime() + Math.random() * (end.getTime() - start.getTime())
+
+  return new Date(randomTime).toISOString().split('T')[0]
 }
